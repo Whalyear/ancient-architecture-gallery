@@ -1,0 +1,451 @@
+@font-face {
+  font-family: "Nanxi Youmo Song";
+  src: url('/assets/nanxi-youmosong.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  color: #4b3a19;
+  background: #e9d8b6;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100svh;
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+}
+
+.gallery {
+  --page-width: min(100vw, 608px);
+  position: relative;
+  width: var(--page-width);
+  min-height: max(100svh, calc(var(--page-width) * 1.7778));
+  margin-inline: auto;
+  overflow: hidden;
+  isolation: isolate;
+  background: #eee0c4 url('/assets/paper.jpg') center / cover;
+  box-shadow: 0 0 80px rgb(73 50 20 / 20%);
+  touch-action: pan-y;
+}
+
+.gallery::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0.12;
+  mix-blend-mode: multiply;
+  background: linear-gradient(90deg, rgb(99 68 27 / 15%), transparent 8%, transparent 92%, rgb(99 68 27 / 10%));
+}
+
+.gallery__nav {
+  position: absolute;
+  top: calc(var(--page-width) * 0.09167);
+  inset-inline: 0;
+  z-index: 5;
+}
+
+.nav-card {
+  position: absolute;
+  width: 12.4%;
+  aspect-ratio: 1;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.nav-card--previous { left: 5.85%; }
+.nav-card--next { right: 5.85%; }
+
+.nav-card:hover,
+.nav-card:focus-visible {
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.nav-card:focus-visible {
+  box-shadow: 0 0 0 2px rgb(75 58 25 / 45%);
+}
+
+.nav-card__slice {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+
+.gallery__scene {
+  position: absolute;
+  inset: 0;
+  animation: scene-in 600ms cubic-bezier(.22, .82, .26, 1) both;
+}
+
+.gallery__scene--left { --entry-x: -2.4%; }
+.gallery__scene--right { --entry-x: 2.4%; }
+
+.architecture-wrap {
+  position: absolute;
+  top: calc(var(--page-width) * 0.12407);
+  left: 5.83%;
+  width: 88.34%;
+  aspect-ratio: 954 / 656;
+}
+
+.architecture {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  object-position: bottom center;
+  user-select: none;
+  filter: drop-shadow(0 1px 1px rgb(72 51 22 / 8%));
+}
+
+.architecture--tiantan { transform: scaleX(.996); }
+.architecture--huipai { transform: scale(1.002); }
+
+.building-curtain {
+  position: absolute;
+  top: 70%;
+  left: -6%;
+  z-index: 0;
+  width: 112%;
+  height: calc(var(--page-width) * 0.72);
+  cursor: crosshair;
+  overflow: visible;
+  opacity: .82;
+  mix-blend-mode: multiply;
+  touch-action: none;
+}
+
+.building-curtain--gugong {
+  top: 62%;
+}
+
+.building-curtain--tengwangge,
+.building-curtain--huipai {
+  top: 72%;
+}
+
+.building-curtain__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+.architecture-shadow {
+  position: absolute;
+  z-index: 1;
+  user-select: none;
+  pointer-events: none;
+}
+
+.architecture {
+  pointer-events: none;
+}
+
+.architecture-trigger {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 6%;
+  width: 88%;
+  height: 68%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 45% 45% 12% 12%;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.architecture-trigger:focus-visible {
+  outline: 2px solid rgb(75 58 25 / 55%);
+  outline-offset: 4px;
+}
+
+.architecture-shadow--tiantan {
+  left: 6.66%;
+  top: 65.02%;
+  width: 115.72%;
+  height: 82.93%;
+}
+
+.architecture-shadow--gugong {
+  left: 4.56%;
+  top: 60.29%;
+  width: 129.35%;
+  height: 84.45%;
+}
+
+.architecture-shadow--tengwangge {
+  left: .58%;
+  top: 63.64%;
+  width: 129.35%;
+  height: 84.45%;
+}
+
+.architecture-shadow--huipai {
+  left: 5.08%;
+  top: 57.7%;
+  width: 124.11%;
+  height: 84.45%;
+}
+
+.gallery__copy {
+  position: absolute;
+  top: auto;
+  bottom: calc(var(--page-width) * 0.10556);
+  left: 6.76%;
+  width: 87.4%;
+  height: calc(var(--page-width) * 0.3787);
+  padding-top: calc(var(--page-width) * 0.0639);
+}
+
+.gallery__divider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 2px;
+  pointer-events: none;
+}
+
+.gallery__copy h1,
+.gallery__copy p {
+  margin: 0;
+}
+
+.gallery__copy h1 {
+  font-family: "Nanxi Youmo Song", "STKaiti", "KaiTi", serif;
+  font-size: clamp(29px, calc(var(--page-width) * 0.0861), 52px);
+  font-weight: 400;
+  line-height: .96;
+  letter-spacing: .015em;
+}
+
+.building-dialog {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: start center;
+  overflow: hidden;
+  background: rgb(0 0 0 / 50%);
+  animation: dialog-backdrop-in 260ms ease-out both;
+  touch-action: none;
+}
+
+.building-dialog__paper {
+  position: relative;
+  top: 16.8%;
+  width: 76.2%;
+  height: 62.1%;
+  overflow: hidden;
+  color: rgb(20 17 12 / 90%);
+  background: #f0dfc5 url('/assets/paper.jpg') center / cover;
+  box-shadow: 0 14px 44px rgb(19 13 6 / 22%);
+  -webkit-mask: url('/assets/modal-paper-mask.svg') center / 100% 100% no-repeat;
+  mask: url('/assets/modal-paper-mask.svg') center / 100% 100% no-repeat;
+  animation: dialog-paper-in 420ms cubic-bezier(.2, .78, .24, 1) both;
+}
+
+.building-dialog__paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .16;
+  mix-blend-mode: multiply;
+  background:
+    linear-gradient(90deg, rgb(96 65 27 / 12%), transparent 8%, transparent 92%, rgb(96 65 27 / 9%)),
+    linear-gradient(180deg, rgb(255 252 235 / 18%), transparent 18%);
+}
+
+.building-dialog__header {
+  position: absolute;
+  top: 5.35%;
+  left: 50%;
+  z-index: 2;
+  width: 30%;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.building-dialog__header h2 {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: #4b3a19;
+  font-family: "Nanxi Youmo Song", "STKaiti", "KaiTi", serif;
+  font-size: clamp(28px, calc(var(--page-width) * .0593), 36px);
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.building-dialog__header img {
+  position: absolute;
+  left: 50%;
+  bottom: -22%;
+  z-index: 0;
+  width: 78%;
+  height: 32%;
+  object-fit: fill;
+  pointer-events: none;
+  transform: translateX(-50%) rotate(-2deg);
+}
+
+.building-dialog__content {
+  position: absolute;
+  top: 13.1%;
+  right: 6.35%;
+  bottom: 4.5%;
+  left: 6.35%;
+  z-index: 1;
+  padding: 0 1px 12%;
+  overflow: auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+  color: rgb(13 12 9 / 90%);
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  font-size: clamp(15px, calc(var(--page-width) * .0389), 24px);
+  font-weight: 300;
+  line-height: 1.52;
+  letter-spacing: .005em;
+  text-align: justify;
+  outline: none;
+}
+
+.building-dialog__content::-webkit-scrollbar {
+  display: none;
+}
+
+.building-dialog__content p {
+  margin: 0;
+}
+
+.building-dialog__content p + p {
+  margin-top: .34em;
+}
+
+.building-dialog__fade {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 3;
+  height: 21.2%;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgb(240 223 197 / 0), #f0dfc5 86%);
+}
+
+.building-dialog__close {
+  position: absolute;
+  top: 2.2%;
+  right: 3.2%;
+  z-index: 5;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  color: rgb(75 58 25 / 65%);
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.building-dialog__close span {
+  font-size: 28px;
+  font-weight: 300;
+  line-height: 1;
+  transform: translateY(-1px);
+}
+
+.building-dialog__close:focus-visible {
+  outline: 1px solid rgb(75 58 25 / 55%);
+  outline-offset: -4px;
+}
+
+@keyframes dialog-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes dialog-paper-in {
+  from { opacity: 0; transform: translateY(14px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.gallery__copy p {
+  margin-top: 1.48%;
+  font-size: clamp(18px, calc(var(--page-width) * 0.0546), 33px);
+  font-weight: 300;
+  line-height: 1.48;
+  letter-spacing: .015em;
+}
+
+@keyframes scene-in {
+  from { opacity: 0; transform: translateX(var(--entry-x)); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media (min-width: 609px) {
+  .gallery { margin-block: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery__scene {
+    animation: none;
+  }
+
+  .building-curtain {
+    cursor: default;
+  }
+
+  .nav-card {
+    transition: none;
+  }
+
+  .building-dialog,
+  .building-dialog__paper {
+    animation: none;
+  }
+}
